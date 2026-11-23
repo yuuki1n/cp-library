@@ -55,6 +55,7 @@ Java に無い追加分（未 verify）:
 |---|---|
 | `math/maxplus_matrix.hpp` | (max, +) 半環の行列。k 辺での最長路など |
 | `graph/tree/tree_mo.hpp` | 木のパスに対する Mo。オイラーツアーで 1 本の列に落とす。`hld` と `mo` を使う |
+| `data_structure/merge_sort_tree.hpp` | 区間 × 値の範囲で数える / 足す。オンラインで答えられる |
 
 ---
 
