@@ -30,7 +30,7 @@
 | `rolling_hash` | 未 | 未定。[zalgorithm](https://judge.yosupo.jp/problem/zalgorithm) は別物。AtCoder の文字列検索系から取る |
 | `digit_dp` | 未 | 未定。Library Checker に桁 DP そのものの問題は無い。[AWC0043 E](https://atcoder.jp/contests/awc0043/tasks/awc0043_e) で使って通る形は確認済み |
 | `disjoint_sparse_table` | 未 | [staticrmq](https://judge.yosupo.jp/problem/staticrmq)（手元の全 27 ケースは AC）。非可換な op は `test/` の総当たりのみ |
-| `disjoint_sparse_table2d` | 未 | 未定。Library Checker に静的な長方形の積の問題は無い |
+| `segtree2d` | 未 | 未定。Library Checker の長方形クエリは座標が 10^9 まであり、密な格子の問題は無い |
 | `dijkstra` | 未 | [shortest_path](https://judge.yosupo.jp/problem/shortest_path) |
 
 verify を通したら、この表の状態を「済」にしてリンクを残す。記録はここだけにまとめる

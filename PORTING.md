@@ -15,8 +15,8 @@ Java 版の資産を C++ に移し替えていく。このファイルはコミ�
 ジャッジを通したかどうかは [VERIFY.md](VERIFY.md) を参照。
 
 - **移植済み** 24 / 77（うち verify 済み **5**）
-- **移植不要** 30 / 77（ACL 16・標準ライブラリ 10・対象外 4）
-- **残り** 23 / 77（高 2・中 13・低 8）
+- **移植不要** 31 / 77（ACL 16・標準ライブラリ 10・対象外 5）
+- **残り** 22 / 77（高 2・中 12・低 8）
 
 ---
 
@@ -46,7 +46,7 @@ Java 版の資産を C++ に移し替えていく。このファイルはコミ�
 | `string/RollingHash` | `string/rolling_hash.hpp` | 未 | 法 2^61-1。逆向き・回文・lcp・1 点更新つき |
 | `other/DigitDp` | `util/digit_dp.hpp` | 未 | 桁 DP。tight と先頭ゼロはライブラリが持つ |
 | `dataStructure/rangeData/SparseTable` | `data_structure/disjoint_sparse_table.hpp` | 未 | Java 版も中身は DST。左向きの累積の順が逆で非可換な op が壊れていたのを直した |
-| `dataStructure/rectangleData/SparseTable2D` | `data_structure/disjoint_sparse_table2d.hpp` | 未 | Java 版は冪等用の普通のスパーステーブル。DST に置き換え、冪等でない可換な op（和・積など）も乗る |
+| スニペット `SegmentTree2D` | `data_structure/segtree2d.hpp` | 未 | 1 点更新・長方形の積。Java 版の `upd`（`map` で更新）は `set(i, j, op 済みの値)` で書く |
 | スニペット `Matrix` | `math/matrix.hpp` | 未 | Java 版は mod 積と `pow` だけ。C++ 版は `det` / `rank` / `inv` / `solve` を足した上位互換 |
 
 Java に無い追加分（未 verify）:
@@ -99,6 +99,7 @@ Java に無い追加分（未 verify）:
 | `graph/unionfind/DynamicUnionFind` | 一度移植したが削除。`keyed_union_find<K, union_find<>>` が同じもの |
 | `dataStructure/rangeData/base/BaseV` | Java の抽象クラス基盤。C++ ではテンプレート引数で済む |
 | `dataStructure/.../AVLSegmentTreeLong` | `AVLSegmentTree` の long 特殊化。C++ ではテンプレートで型を切り替えられる |
+| `dataStructure/rectangleData/SparseTable2D` | 出番が少なく `segtree2d` で足りる。O(1) 版は 2 次元 DST として一度作った（f3a3254 の `data_structure/disjoint_sparse_table2d.hpp`）。要るときは履歴から戻す |
 
 ---
 
@@ -125,7 +126,6 @@ Java に無い追加分（未 verify）:
 | `dataStructure/.../DynamicSegmentTree` | `data_structure/dynamic_segtree.hpp` | 座標が大きいときのセグ木 |
 | `dataStructure/cuboidData/Sum3D` | `data_structure/cumsum3d.hpp` | 3 次元累積和 |
 | スニペット `BIT2D` | `data_structure/bit2d.hpp` | 2 次元 BIT。点加算・矩形和 |
-| スニペット `SegmentTree2D` | `data_structure/segtree2d.hpp` | 2 次元セグ木 |
 | スニペット `FFT` | `math/fft.hpp` | 浮動小数の FFT。ACL の `convolution` は NTT なので任意 mod / 実数はこちら |
 | スニペット `lcs` | `string/lcs.hpp` | 最長共通部分列 |
 | スニペット `cross` | `geometry/geometry.hpp` | 線分交差判定 |
