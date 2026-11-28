@@ -14,9 +14,9 @@ Java 版の資産を C++ に移し替えていく。このファイルはコミ�
 移植の進み具合と verify の進み具合は別物なので、それぞれ分けて数えている。
 ジャッジを通したかどうかは [VERIFY.md](VERIFY.md) を参照。
 
-- **移植済み** 24 / 77（うち verify 済み **5**）
+- **移植済み** 25 / 77（うち verify 済み **5**）
 - **移植不要** 31 / 77（ACL 16・標準ライブラリ 10・対象外 5）
-- **残り** 22 / 77（高 2・中 12・低 8）
+- **残り** 21 / 77（高 2・中 12・低 7）
 
 ---
 
@@ -48,6 +48,7 @@ Java 版の資産を C++ に移し替えていく。このファイルはコミ�
 | `dataStructure/rangeData/SparseTable` | `data_structure/disjoint_sparse_table.hpp` | 未 | Java 版も中身は DST。左向きの累積の順が逆で非可換な op が壊れていたのを直した |
 | スニペット `SegmentTree2D` | `data_structure/segtree2d.hpp` | 未 | 1 点更新・長方形の積。Java 版の `upd`（`map` で更新）は `set(i, j, op 済みの値)` で書く |
 | スニペット `Matrix` | `math/matrix.hpp` | 未 | Java 版は mod 積と `pow` だけ。C++ 版は `det` / `rank` / `inv` / `solve` を足した上位互換 |
+| `dataStructure/.../PersistentSegmentTree` | `data_structure/persistent_segtree.hpp` | 未 | 版は int の根。Java 版の時刻つき `TreeMap` は持たず、根の配列は使う側が持つ。版 0 は全部 e() で build 不要 |
 
 Java に無い追加分（未 verify）:
 
@@ -138,7 +139,6 @@ Java に無い追加分（未 verify）:
 | 元 | 想定ファイル名 | 内容 |
 |---|---|---|
 | `dataStructure/AVLTree` | `data_structure/avl_tree.hpp` | 順序統計木。`std::set` + BIT で代用できることが多い |
-| `dataStructure/.../PersistentSegmentTree` | `data_structure/persistent_segtree.hpp` | |
 | `dataStructure/PersistentArray` | `data_structure/persistent_array.hpp` | |
 | `dataStructure/PriorityDeque` | `data_structure/priority_deque.hpp` | 両端優先度付きキュー |
 | `dataStructure/collection/DeletablePQue` | `data_structure/deletable_pque.hpp` | 削除できる優先度付きキュー。ヒープ 2 本 |

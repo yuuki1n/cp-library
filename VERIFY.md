@@ -3,7 +3,7 @@
 `test/verify/` のコードをジャッジに通した記録。移植そのものの進み具合は
 [PORTING.md](PORTING.md) を参照。
 
-**5 / 25 が verify 済み。** `test/` のテストは総当たりとの突き合わせなので、
+**5 / 26 が verify 済み。** `test/` のテストは総当たりとの突き合わせなので、
 実装の正しさはある程度見ているが、公開ジャッジを通したものはまだ少ない。
 
 | ライブラリ | 状態 | verify 先 |
@@ -28,6 +28,7 @@
 | `hld` | **済** | [vertex_set_path_composite](https://judge.yosupo.jp/problem/vertex_set_path_composite)（非可換な合成）。[lca](https://judge.yosupo.jp/problem/lca) / [vertex_add_path_sum](https://judge.yosupo.jp/problem/vertex_add_path_sum) / [vertex_add_subtree_sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) / [jump_on_tree](https://judge.yosupo.jp/problem/jump_on_tree) は未 |
 | `tree_mo` | 未（提出待ち） | [ABC477 G - Frequency Query on Tree](https://atcoder.jp/contests/abc477/tasks/abc477_g)。Library Checker に木上 Mo の問題が無いので AtCoder から取る。手元ではサンプル 2 つと総当たり 521 ケースで確認済み |
 | `merge_sort_tree` | 未（提出待ち） | [ABC339 G - Smaller Sum](https://atcoder.jp/contests/abc339/tasks/abc339_g)。強制オンラインなのでオフライン + BIT が使えない。手元ではサンプルと総当たり 500 ケースで確認済み |
+| `persistent_segtree` | 未（提出待ち） | [ABC453 G - Copy Query](https://atcoder.jp/contests/abc453/tasks/abc453_g)。列の丸ごとコピーを根の代入で行う。手元ではサンプルと総当たり 300 ケースで確認済み |
 | `digit_dp` | 未 | 未定。Library Checker に桁 DP そのものの問題は無い。[AWC0043 E](https://atcoder.jp/contests/awc0043/tasks/awc0043_e) で使って通る形は確認済み |
 | `rolling_hash` | 未 | 未定。[zalgorithm](https://judge.yosupo.jp/problem/zalgorithm) は別物。AtCoder の文字列検索系から取る |
 | `disjoint_sparse_table` | 未 | [staticrmq](https://judge.yosupo.jp/problem/staticrmq)（手元の全 27 ケースは AC）。非可換な op は `test/` の総当たりのみ |
