@@ -134,6 +134,38 @@ vector<ll> raw2(ltree& t) {
   return r;
 }
 
+/* ---- pow を持つ値: 和・最小値・最小値の個数（区間加算） ---- */
+ll pow_calls = 0;  // pow が実際に使われたか数える
+struct P : avl_value {
+  ll sum = 0, mn = LLONG_MAX / 4, cnt = 0;
+  P pow(ll n) const {
+    pow_calls++;
+    P r = *this;
+    r.sum *= n, r.cnt *= n;
+    return r;
+  }
+};
+P op_p(P a, P b) {
+  P r;
+  r.sum = a.sum + b.sum, r.mn = min(a.mn, b.mn);
+  r.cnt = (a.mn == r.mn ? a.cnt : 0) + (b.mn == r.mn ? b.cnt : 0);
+  return r;
+}
+P e_p() { return P{}; }
+P map_p(ll f, P x) {
+  x.sum += f * x.sz, x.mn += f;
+  return x;
+}
+using ptree = avl_segtree<P, op_p, e_p, ll, map_p, composition, id>;
+static_assert(avl_segtree_internal::HasPow<P>);
+static_assert(!avl_segtree_internal::HasPow<S>);
+
+P mkp(ll v) {
+  P x;
+  x.sum = x.mn = v, x.cnt = 1;
+  return x;
+}
+
 // to_vec は遅延を配りながら降りるので非 const
 vector<ll> raw(tree& t) {
   vector<ll> r;
@@ -770,6 +802,60 @@ int main() {
       if (k >= 2) check(t.prod(1, k - 1).s == want.substr(2, (k - 2) * 2), "prod で一部");
     }
     report("まとまった葉の冪（文字列連結）");
+  }
+
+  {  // ---- pow を持つ値: まとまった葉で pow が使われ、結果が素朴な実装と一致するか ----
+    ng = 0;
+    pow_calls = 0;
+    for (int it = 0; it < 300; it++) {
+      int k = 1 + (int)(rng() % 30);
+      ll x = (ll)(rng() % 5);
+      ptree t(k, mkp(x));
+      vector<ll> a(k, x);
+      for (int q = 0; q < 60; q++) {
+        int n = (int)a.size(), kind = (int)(rng() % 100);
+        int l = (int)(rng() % (n + 1)), r = (int)(rng() % (n + 1));
+        if (l > r) swap(l, r);
+        if (kind < 20) {
+          int c = 1 + (int)(rng() % 20);
+          ll y = (ll)(rng() % 5);
+          a.insert(a.begin() + l, (size_t)c, y);
+          t.insert(l, mkp(y), c);
+        } else if (kind < 30 && n > 0) {
+          a.erase(a.begin() + l, a.begin() + r);
+          t.erase(l, r);
+        } else if (kind < 70) {
+          ll f = (ll)(rng() % 7) - 3;
+          for (int i = l; i < r; i++) a[i] += f;
+          t.apply(l, r, f);
+        } else {
+          std::reverse(a.begin() + l, a.begin() + r);
+          t.reverse(l, r);
+        }
+        n = (int)a.size();
+        int ql = (int)(rng() % (n + 1)), qr = (int)(rng() % (n + 1));
+        if (ql > qr) swap(ql, qr);
+        ll sum = 0, mn = LLONG_MAX / 4, cnt = 0;
+        for (int i = ql; i < qr; i++) {
+          sum += a[i];
+          if (a[i] < mn) mn = a[i], cnt = 0;
+          if (a[i] == mn) cnt++;
+        }
+        P got = t.prod(ql, qr);
+        check(got.sum == sum && got.cnt == cnt && (ql == qr || got.mn == mn), "pow ありの prod");
+        check(got.sz == qr - ql, "pow ありでも sz はライブラリが入れる");
+      }
+    }
+    check(pow_calls > 0, "pow が呼ばれていない");
+
+    // n = 1e9 を 1 つの葉で持ち、区間加算しても cnt が正しい（AWC0089 E の形）
+    ll N = 1000000000;
+    ptree big(N, mkp(0));
+    big.apply(5, 100, 1), big.apply(N - 10, N, 1), big.apply(200, 210, -1);
+    P all = big.all_prod();
+    check(all.mn == -1 && all.cnt == 10, "n = 1e9 の最小値と個数");
+    check(big.prod(0, 5).cnt == 5 && big.prod(0, N).sum == 95 + 10 - 10, "n = 1e9 の prod");
+    report("pow を持つ値（HasPow）");
   }
 
   {  // ---- Beats: 区間 chmin を素朴な実装と突き合わせる ----

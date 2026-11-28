@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cassert>
+#include <concepts>
 #include <utility>
 #include <vector>
 
@@ -11,6 +12,11 @@ template <class S>
 concept HasSz = requires(S x) { x.sz; };
 template <class S>
 concept HasFail = requires(S x) { x.fail; };
+// 同じ値が n 個並んだ総積を S 自身が O(1) で出せるか
+template <class S>
+concept HasPow = requires(S x, long long n) {
+  { x.pow(n) } -> std::same_as<S>;
+};
 
 // 作用を使わないときの既定。F を指定したら mapping 以降も全部指定する
 struct no_lazy {};
@@ -58,6 +64,7 @@ struct avl_value {
  * S に求めること:
  *   - avl_value を継承すると x.sz に要素数が入る。自分で維持しなくてよい
  *   - rev(x) は逆順にしたときの集約値。向きで変わるものだけ指定する
+ *   - メンバー S pow(long long n) があれば（const は付けても付けなくてもよい）、まとまった葉の総積に使う（下記）
  *
  * F に求めること:
  *   - composition(f, g) は「g のあと f」。ACL の lazy_segtree と同じ
@@ -67,7 +74,10 @@ struct avl_value {
  *
  * 葉のまとめ方:
  *   - 葉は「同じ値が k 個」。avl_segtree(n, x) や insert(i, x, k) が節点 1 個で済む
- *   - まとまった葉の総積は op を O(log k) 回呼ぶ
+ *   - まとまった葉の総積は op を O(log k) 回呼ぶ。S に pow があればそれを 1 回呼ぶ
+ *   - pow(n) は自分が n 個並んだ総積を返す。呼ぶのは n >= 2 のときだけで、
+ *     呼ぶ時点の sz は 1。戻り値の sz / fail はライブラリが付け直す
+ *     例: 和なら r.sum = sum * n、最小値とその個数なら r.cnt = cnt * n
  *   - 要素数も添字も long long。節点の数だけが int に収まる範囲
  */
 template <class S, S (*op)(S, S), S (*e)(), class F = avl_segtree_internal::no_lazy, S (*mapping)(F, S) = avl_segtree_internal::map_<S>,
@@ -153,6 +163,12 @@ struct avl_segtree {
     S x = a;
     set_sz(x, 1);
     if (n == 1) return x;
+    if constexpr (avl_segtree_internal::HasPow<S>) {
+      S r = x.pow(n);
+      set_sz(r, n);
+      set_fail(r, false);
+      return r;
+    }
     S r = zero_();
     long long rn = 0, xn = 1;
     while (n) {

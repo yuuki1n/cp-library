@@ -102,6 +102,31 @@ B mkb(ll v) {
   return x;
 }
 
+/* ---- 最小値とその個数（区間加算）。pow あり / なしで比べる ---- */
+struct M0 : avl_value {
+  ll mn = LLONG_MAX / 4, cnt = 0;
+};
+struct M1 : M0 {
+  M1 pow(ll n) const {
+    M1 r = *this;
+    r.cnt *= n;
+    return r;
+  }
+};
+template <class X> X op_m(X a, X b) {
+  if (a.mn != b.mn) return a.mn < b.mn ? a : b;
+  a.cnt += b.cnt;
+  return a;
+}
+template <class X> X e_m() { return X{}; }
+template <class X> X map_m(ll f, X x) {
+  x.mn += f;
+  return x;
+}
+ll comp_m(ll f, ll g) { return f + g; }
+ll id_m() { return 0; }
+template <class X> using mtree = avl_segtree<X, op_m<X>, e_m<X>, ll, map_m<X>, comp_m, id_m>;
+
 /* ---- 測定 ---- */
 ll sink = 0;  // 最適化で本体ごと消されないように結果を溜める
 int N = 200000, Q = 200000;
@@ -318,6 +343,35 @@ int main(int argc, char** argv) {
         sink += t.prod(l, r).sum;
       }
     });
+  }
+
+  printf("\n[まとまった葉に区間加算（n = 1e9 の葉 1 つから）: pow なし / あり]\n");
+  {
+    const ll n = 1000000000;
+    auto body = [n](auto& t) {
+      for (int q = 0; q < Q; q++) {
+        ll l = (ll)(rng_body() % n), r = (ll)(rng_body() % n);
+        if (l > r) swap(l, r);
+        t.apply(l, r + 1, (ll)(rng_body() % 3) - 1);
+        sink += t.all_prod().cnt;
+      }
+    };
+    bench(
+        "apply + all_prod（pow なし）", Q,
+        [n] {
+          M0 z;
+          z.mn = 0, z.cnt = 1;
+          return mtree<M0>(n, z);
+        },
+        body);
+    bench(
+        "apply + all_prod（pow あり）", Q,
+        [n] {
+          M1 z;
+          z.mn = 0, z.cnt = 1;
+          return mtree<M1>(n, z);
+        },
+        body);
   }
 
   printf("\n(sink = %lld)\n", sink);
