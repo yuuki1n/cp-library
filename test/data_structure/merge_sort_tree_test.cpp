@@ -156,6 +156,9 @@ int main() {
     report("負の値と大きい値");
   }
 
+#ifdef _GLIBCXX_DEBUG
+  puts("速度計測                               : _GLIBCXX_DEBUG のため省略");
+#else
   {  // 速度。N = Q = 2e5
     int n = 200000, q = 200000;
     vector<ll> a(n);
@@ -188,6 +191,7 @@ int main() {
     check(kt < 3000, "kth 2e5 回が 3 秒以内");
     report("速度");
   }
+#endif
 
   printf("\n合計 NG: %d\n", ng_total);
   return ng_total ? 1 : 0;
