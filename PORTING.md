@@ -14,7 +14,7 @@ Java 版の資産を C++ に移し替えていく。このファイルはコミ�
 移植の進み具合と verify の進み具合は別物なので、それぞれ分けて数えている。
 ジャッジを通したかどうかは [VERIFY.md](VERIFY.md) を参照。
 
-- **移植済み** 25 / 77（うち verify 済み **6**）
+- **移植済み** 25 / 77（うち verify 済み **7**）
 - **移植不要** 31 / 77（ACL 16・標準ライブラリ 10・対象外 5）
 - **残り** 21 / 77（高 2・中 12・低 7）
 
@@ -45,18 +45,18 @@ Java 版の資産を C++ に移し替えていく。このファイルはコミ�
 | `math/Combin` | `math/combin.hpp` | 未 | 階乗・逆階乗テーブル。2 倍ずつ伸びるので大きさを決めなくてよい |
 | `string/RollingHash` | `string/rolling_hash.hpp` | 未 | 法 2^61-1。逆向き・回文・lcp・1 点更新つき |
 | `other/DigitDp` | `util/digit_dp.hpp` | 未 | 桁 DP。tight と先頭ゼロはライブラリが持つ |
-| `dataStructure/rangeData/SparseTable` | `data_structure/disjoint_sparse_table.hpp` | 未 | Java 版も中身は DST。左向きの累積の順が逆で非可換な op が壊れていたのを直した |
+| `dataStructure/rangeData/SparseTable` | `data_structure/disjoint_sparse_table.hpp` | **済** | Java 版も中身は DST。左向きの累積の順が逆で非可換な op が壊れていたのを直した |
 | スニペット `SegmentTree2D` | `data_structure/segtree2d.hpp` | 未 | 1 点更新・長方形の積。Java 版の `upd`（`map` で更新）は `set(i, j, op 済みの値)` で書く |
 | スニペット `Matrix` | `math/matrix.hpp` | 未 | Java 版は mod 積と `pow` だけ。C++ 版は `det` / `rank` / `inv` / `solve` を足した上位互換 |
 | `dataStructure/.../PersistentSegmentTree` | `data_structure/persistent_segtree.hpp` | **済** | 版は int の根。Java 版の時刻つき `TreeMap` は持たず、根の配列は使う側が持つ。版 0 は全部 e() で build 不要 |
 
-Java に無い追加分（未 verify）:
+Java に無い追加分（verify の状況は VERIFY.md）:
 
 | C++ | 内容 |
 |---|---|
 | `math/maxplus_matrix.hpp` | (max, +) 半環の行列。k 辺での最長路など |
 | `graph/tree/tree_mo.hpp` | 木のパスに対する Mo。オイラーツアーで 1 本の列に落とす。`hld` と `mo` を使う |
-| `data_structure/merge_sort_tree.hpp` | 区間 × 値の範囲で数える / 足す。オンラインで答えられる |
+| `data_structure/merge_sort_tree.hpp` | 区間 × 値の範囲で数える / 足す。オンラインで答えられる。verify 済み |
 
 ---
 
