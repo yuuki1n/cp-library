@@ -25,6 +25,7 @@ SKIP_DIRS = {'test', '.git', '.github', 'tools'}
 # 単体では足りないヘッダの依存。値のヘッダを先に貼る（順序も依存順）
 DEPS = {
     'dijkstra': ['graph'],
+    'bfs': ['graph'],
     # keyed_union_find は中身の Union-Find が要る。いちばん多い組み合わせを既定にする。
     # relational_union_find にかぶせるなら、そちらを追加で貼る（ガードがあるので重ねて安全）
     'keyed_union_find': ['union_find'],
