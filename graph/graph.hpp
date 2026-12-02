@@ -9,6 +9,7 @@
  *   graph(n, directed)  頂点 0 .. n-1。directed の既定は false
  *   add_edge(u, v, w)   辺番号（0 から順）を返す。w の既定は 1
  *   g[u]                u から出る辺。辺は { id, from, to, w }
+ *   edges()             辺の一覧。辺番号の順で、足したときの向きのまま。無向も 1 本ずつ
  *   size() / edge_count() / is_directed() / clear()
  *
  *   無向は往復ぶんを入れる（往復で辺番号は同じ）。自己ループは g[u] に 2 本
@@ -32,16 +33,17 @@ template <class W = long long> struct graph {
   explicit graph(int n_ = 0, bool directed_ = false) : n(n_), directed(directed_), adj(n_) {}
 
   int size() const { return n; }
-  int edge_count() const { return m; }
+  int edge_count() const { return (int)es.size(); }
   bool is_directed() const { return directed; }
 
   // 辺を足す。辺番号を返す
   int add_edge(int u, int v, W w = W(1)) {
     assert(0 <= u && u < n);
     assert(0 <= v && v < n);
-    int id = m++;
+    int id = (int)es.size();
     adj[u].push_back({id, u, v, w});
     if (!directed) adj[v].push_back({id, v, u, w});
+    es.push_back({id, u, v, w});
     return id;
   }
 
@@ -50,15 +52,17 @@ template <class W = long long> struct graph {
     return adj[u];
   }
 
+  const std::vector<edge>& edges() const { return es; }
+
   // 辺をすべて捨てる（頂点数はそのまま）
   void clear() {
     for (auto& v : adj) v.clear();
-    m = 0;
+    es.clear();
   }
 
  private:
   int n;
-  int m = 0;
   bool directed;
   std::vector<std::vector<edge>> adj;
+  std::vector<edge> es;  // 辺番号の順
 };

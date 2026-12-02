@@ -193,6 +193,35 @@ int main() {
     report("graph::clear");
   }
 
+  {  // ---- graph::edges ----
+    ng = 0;
+    for (bool directed : {false, true}) {
+      for (int iter = 0; iter < 200; iter++) {
+        int n = 1 + (int)(rng() % 8), m = (int)(rng() % 15);
+        graph<ll> g(n, directed);
+        vector<array<ll, 3>> want;
+        for (int i = 0; i < m; i++) {
+          int u = (int)(rng() % n), v = (int)(rng() % n);
+          ll w = (ll)(rng() % 50);
+          g.add_edge(u, v, w);
+          want.push_back({u, v, w});
+        }
+        auto& es = g.edges();
+        check((int)es.size() == m, "edges の本数");
+        for (int i = 0; i < m && i < (int)es.size(); i++)
+          check(es[i].id == i && es[i].from == want[i][0] && es[i].to == want[i][1] && es[i].w == want[i][2],
+                "edges は辺番号の順で、足したときの向きのまま");
+      }
+    }
+    graph<ll> g(3);
+    g.add_edge(0, 1, 5);
+    g.clear();
+    check(g.edges().empty(), "clear で edges も空になる");
+    g.add_edge(1, 2, 7);
+    check(g.edges().size() == 1 && g.edges()[0].id == 0 && g.edges()[0].w == 7, "clear 後は辺番号 0 から");
+    report("graph::edges");
+  }
+
 #ifdef _GLIBCXX_DEBUG
   puts("速度計測                       : _GLIBCXX_DEBUG のため省略");
 #else

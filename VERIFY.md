@@ -3,7 +3,7 @@
 `test/verify/` のコードをジャッジに通した記録。移植そのものの進み具合は
 [PORTING.md](PORTING.md) を参照。
 
-**9 / 27 が verify 済み。** `test/` のテストは総当たりとの突き合わせなので、
+**10 / 27 が verify 済み。** `test/` のテストは総当たりとの突き合わせなので、
 実装の正しさはある程度見ているが、公開ジャッジを通したものはまだ少ない。
 Library Checker の問題は、手元で全ケース AC（`tools/verify_local.py`）なら提出せずに「済」とする。
 
@@ -35,7 +35,7 @@ Library Checker の問題は、手元で全ケース AC（`tools/verify_local.py
 | `disjoint_sparse_table` | **済** | [staticrmq](https://judge.yosupo.jp/problem/staticrmq)（手元の全 27 ケースが AC）。非可換な op は `test/` の総当たりのみ |
 | `segtree2d` | 未 | 未定。Library Checker の長方形クエリは座標が 10^9 まであり、密な格子の問題は無い |
 | `dijkstra` | 未 | [shortest_path](https://judge.yosupo.jp/problem/shortest_path) |
-| `bfs` | 未（提出待ち） | [ABC007 C - 幅優先探索](https://atcoder.jp/contests/abc007/tasks/abc007_3)。Library Checker に重みなし最短路の問題が無いので AtCoder から取る。手元ではサンプルと Bellman-Ford との総当たりで確認済み |
+| `bfs` | **済** | [ABC007 C - 幅優先探索](https://atcoder.jp/contests/abc007/tasks/abc007_3)（重みなし）と [ARC005 C - 器物損壊！高橋君](https://atcoder.jp/contests/arc005/tasks/arc005_3)（重み 0 / 1）。どちらも AtCoder で AC。Library Checker に該当する問題が無いので AtCoder から取った |
 
 verify を通したら、この表の状態を「済」にしてリンクを残す。記録はここだけにまとめる
 （ヘッダのコメントには書かない）。
