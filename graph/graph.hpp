@@ -9,6 +9,7 @@
  *   graph(n, directed)  頂点 0 .. n-1。directed の既定は false
  *   add_edge(u, v, w)   辺番号（0 から順）を返す。w の既定は 1
  *   g[u]                u から出る辺。辺は { id, from, to, w }
+ *                       並べ替えてよい。中身の書き換えと追加・削除はしない（edges() とずれる）
  *   edges()             辺の一覧。辺番号の順で、足したときの向きのまま。無向も 1 本ずつ
  *   size() / edge_count() / is_directed() / clear()
  *
@@ -47,6 +48,10 @@ template <class W = long long> struct graph {
     return id;
   }
 
+  std::vector<edge>& operator[](int u) {
+    assert(0 <= u && u < n);
+    return adj[u];
+  }
   const std::vector<edge>& operator[](int u) const {
     assert(0 <= u && u < n);
     return adj[u];
