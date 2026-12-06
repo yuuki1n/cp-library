@@ -276,7 +276,7 @@ int main() {
       for (int u = 0; u < n; u++)
         for (int v = 0; v < n; v++) {
           vector<int> got;
-          for (auto [l, r, fwd] : t.path(u, v, true))
+          for (auto [l, r, fwd] : t.edge_path(u, v))
             for (int i = l; i < r; i++) {
               check(pos2e[i] >= 0, "辺の位置に辺がある");
               got.push_back(pos2e[i]);
@@ -387,7 +387,7 @@ int main() {
       check(t.la(0, 0) == 0 && t.la(0, 1) == -1, "頂点 1 個の la");
       check(t.jump(0, 0, 0) == 0 && t.jump(0, 0, 1) == -1, "頂点 1 個の jump");
       check(t.path(0, 0).size() == 1, "頂点 1 個の path");
-      check(t.path(0, 0, true).empty(), "頂点 1 個の path（辺）は空");
+      check(t.edge_path(0, 0).empty(), "頂点 1 個の path（辺）は空");
       check(t.in(0) == 0 && t.out(0) == 1, "頂点 1 個の in / out");
     }
     {
@@ -396,7 +396,7 @@ int main() {
       t.build(1);
       check(t.la(0, 1) == 1 && t.la(1, 1) == -1, "根を 1 にする");
       check(t.lca(0, 1) == 1 && t.dist(0, 1) == 1, "2 頂点");
-      check(t.path(0, 1, true).size() == 1, "辺 1 本");
+      check(t.edge_path(0, 1).size() == 1, "辺 1 本");
     }
     {  // 同じ木を根を変えて何度も構築できる
       hld t(6);

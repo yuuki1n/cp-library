@@ -16,18 +16,19 @@
  *   dist(u, v)          辺の本数での距離                   O(log n)
  *   la(v, k)            v から k 個上の祖先。無ければ -1   O(log n)
  *   jump(u, v, k)       u から v へ k 進んだ頂点。無ければ -1
- *   path(u, v, edge)    パスを区間の列に分ける。u から v の順 O(log n) 個
+ *   path(u, v)          パスを区間の列に分ける。u から v の順 O(log n) 個
+ *   edge_path(u, v)     path から LCA を除いたもの（辺に値を持つとき）
  *   in(v) / out(v)      v の位置と部分木の終わり（半開 [in, out)）
  *   at(i)               位置 i にある頂点。in の逆
  *   size()              頂点の個数。size(v) は v の部分木の頂点数
  *   depth(v)            v の深さ（根は 0）
  *
  *   区間はすべて半開 [l, r)。セグメント木にそのまま渡せる。
- *   path(u, v, false) は頂点に値を持つとき、true は辺に値を持つときに使う。
+ *   path は頂点に値を持つとき、edge_path は辺に値を持つときに使う。
  *   辺の値は子側の頂点に置く。位置は in(深いほうの端点) で、辺と「根でない
- *   頂点」が 1 対 1 に対応する。true だと LCA を除くのでちょうど辺だけになる。
+ *   頂点」が 1 対 1 に対応する。edge_path は LCA を除くのでちょうど辺だけになる。
  *
- *   path が返す区間は { l, r, fwd } で、u から v へ進む順に並ぶ。
+ *   path / edge_path が返す区間は { l, r, fwd } で、u から v へ進む順に並ぶ。
  *   fwd が false の区間は右から左に読む（登る向きなので順序が逆になる）。
  *   op が可換なら fwd は無視してよい。非可換なら、引数を入れ替えた op で
  *   もう 1 本セグメント木を作り、fwd が false のときそちらを引く。
@@ -174,9 +175,15 @@ struct hld {
     bool fwd;
   };
 
-  // u-v パスを覆う区間の列。u から v への順に並ぶ。
-  // edge = true なら LCA を除く（辺に値を持つとき）
-  std::vector<part> path(int u, int v, bool edge = false) const {
+  // u-v パスを覆う区間の列。u から v への順に並ぶ（頂点に値を持つとき）
+  std::vector<part> path(int u, int v) const { return path_(u, v, false); }
+
+  // path から LCA を除いたもの（辺に値を持つとき）
+  std::vector<part> edge_path(int u, int v) const { return path_(u, v, true); }
+
+ private:
+  // edge = true なら LCA を除く
+  std::vector<part> path_(int u, int v, bool edge) const {
     assert(built);
     std::vector<part> lft, rgt;
     // 登る側を分けて持つ。u 側は登る向き（葉→根）なので逆読みになる
