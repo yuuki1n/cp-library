@@ -14,9 +14,9 @@ Java 版の資産を C++ に移し替えていく。このファイルはコミ�
 移植の進み具合と verify の進み具合は別物なので、それぞれ分けて数えている。
 ジャッジを通したかどうかは [VERIFY.md](VERIFY.md) を参照。
 
-- **移植済み** 25 / 77（うち verify 済み **7**）
+- **移植済み** 26 / 77（うち verify 済み **8**）
 - **移植不要** 31 / 77（ACL 16・標準ライブラリ 10・対象外 5）
-- **残り** 21 / 77（高 2・中 12・低 7）
+- **残り** 20 / 77（高 2・中 11・低 7）
 
 ---
 
@@ -49,6 +49,7 @@ Java 版の資産を C++ に移し替えていく。このファイルはコミ�
 | スニペット `SegmentTree2D` | `data_structure/segtree2d.hpp` | 未 | 1 点更新・長方形の積。Java 版の `upd`（`map` で更新）は `set(i, j, op 済みの値)` で書く |
 | スニペット `Matrix` | `math/matrix.hpp` | 未 | Java 版は mod 積と `pow` だけ。C++ 版は `det` / `rank` / `inv` / `solve` を足した上位互換 |
 | `dataStructure/.../PersistentSegmentTree` | `data_structure/persistent_segtree.hpp` | **済** | 版は int の根。Java 版の時刻つき `TreeMap` は持たず、根の配列は使う側が持つ。版 0 は全部 e() で build 不要 |
+| `dataStructure/SWAG` | `data_structure/swag.hpp` | **済** | 両端に出し入れできる版。`pollFirst` / `pollLast` は `pop_front` / `pop_back` で、取り出した値を返す |
 
 Java に無い追加分（verify の状況は VERIFY.md）:
 
@@ -124,7 +125,6 @@ Java に無い追加分（verify の状況は VERIFY.md）:
 |---|---|---|
 | `graph/tree/ReRootingDp` | `graph/tree/rerooting.hpp` | 全方位木 DP |
 | `graph/LowLink` | `graph/lowlink.hpp` | 橋・関節点 |
-| `dataStructure/SWAG` | `data_structure/swag.hpp` | Sliding Window Aggregation |
 | `dataStructure/FastSet` | `data_structure/fast_set.hpp` | 64 分木の整数集合。`floor` / `ceiling` が速い |
 | `dataStructure/.../DynamicSegmentTree` | `data_structure/dynamic_segtree.hpp` | 座標が大きいときのセグ木 |
 | `dataStructure/cuboidData/Sum3D` | `data_structure/cumsum3d.hpp` | 3 次元累積和 |
