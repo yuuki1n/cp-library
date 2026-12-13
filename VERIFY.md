@@ -3,7 +3,7 @@
 `test/verify/` のコードをジャッジに通した記録。移植そのものの進み具合は
 [PORTING.md](PORTING.md) を参照。
 
-**12 / 29 が verify 済み。** `test/` のテストは総当たりとの突き合わせなので、
+**12 / 30 が verify 済み。** `test/` のテストは総当たりとの突き合わせなので、
 実装の正しさはある程度見ているが、公開ジャッジを通したものはまだ少ない。
 Library Checker の問題は、手元で全ケース AC（`tools/verify_local.py`）なら提出せずに「済」とする。
 
@@ -25,6 +25,7 @@ Library Checker の問題は、手元で全ケース AC（`tools/verify_local.py
 | `binary_trie` | 未 | [set_xor_min](https://judge.yosupo.jp/problem/set_xor_min) |
 | `matrix` | 未 | [matrix_product](https://judge.yosupo.jp/problem/matrix_product) / [pow_of_matrix](https://judge.yosupo.jp/problem/pow_of_matrix) / [matrix_det](https://judge.yosupo.jp/problem/matrix_det) / [matrix_rank](https://judge.yosupo.jp/problem/matrix_rank) / [inverse_matrix](https://judge.yosupo.jp/problem/inverse_matrix) / [system_of_linear_equations](https://judge.yosupo.jp/problem/system_of_linear_equations) |
 | `maxplus_matrix` | 未 | 未定 |
+| `crt` | 未 | 未定。Library Checker に該当する問題は無い。`test/` の総当たりと、AtCoder の [awc0105_e](https://atcoder.jp/contests/awc0105/tasks/awc0105_e) の入力例で確認 |
 | `graph` | 未 | `dijkstra` と一緒に検証される |
 | `hld` | **済** | [vertex_set_path_composite](https://judge.yosupo.jp/problem/vertex_set_path_composite)（非可換な合成）。[lca](https://judge.yosupo.jp/problem/lca) / [vertex_add_path_sum](https://judge.yosupo.jp/problem/vertex_add_path_sum) / [vertex_add_subtree_sum](https://judge.yosupo.jp/problem/vertex_add_subtree_sum) / [jump_on_tree](https://judge.yosupo.jp/problem/jump_on_tree) は未 |
 | `tree_mo` | 未（提出待ち） | [ABC477 G - Frequency Query on Tree](https://atcoder.jp/contests/abc477/tasks/abc477_g)。Library Checker に木上 Mo の問題が無いので AtCoder から取る。手元ではサンプル 2 つと総当たり 521 ケースで確認済み |
