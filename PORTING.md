@@ -59,6 +59,7 @@ Java に無い追加分（verify の状況は VERIFY.md）:
 | `graph/tree/tree_mo.hpp` | 木のパスに対する Mo。オイラーツアーで 1 本の列に落とす。`hld` と `mo` を使う |
 | `data_structure/merge_sort_tree.hpp` | 区間 × 値の範囲で数える / 足す。オンラインで答えられる。verify 済み |
 | `graph/bfs.hpp` | 重み 0 / 1 の最短路（0-1 BFS）。`dijkstra` と同じ形で使える。verify 済み |
+| `geometry/convex_hull.hpp` | 凸包（Andrew 法）と多角形の面積の 2 倍。verify 済み |
 
 ---
 

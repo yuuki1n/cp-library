@@ -3,7 +3,7 @@
 `test/verify/` のコードをジャッジに通した記録。移植そのものの進み具合は
 [PORTING.md](PORTING.md) を参照。
 
-**11 / 28 が verify 済み。** `test/` のテストは総当たりとの突き合わせなので、
+**12 / 29 が verify 済み。** `test/` のテストは総当たりとの突き合わせなので、
 実装の正しさはある程度見ているが、公開ジャッジを通したものはまだ少ない。
 Library Checker の問題は、手元で全ケース AC（`tools/verify_local.py`）なら提出せずに「済」とする。
 
@@ -37,6 +37,7 @@ Library Checker の問題は、手元で全ケース AC（`tools/verify_local.py
 | `dijkstra` | 未 | [shortest_path](https://judge.yosupo.jp/problem/shortest_path) |
 | `swag` | **済** | [deque_operate_all_composite](https://judge.yosupo.jp/problem/deque_operate_all_composite)（両端の出し入れと非可換な合成、手元の全 16 ケースが AC）。min / 和 / 文字列連結は `test/` の総当たりのみ |
 | `bfs` | **済** | [ABC007 C - 幅優先探索](https://atcoder.jp/contests/abc007/tasks/abc007_3)（重みなし）と [ARC005 C - 器物損壊！高橋君](https://atcoder.jp/contests/arc005/tasks/arc005_3)（重み 0 / 1）。どちらも AtCoder で AC。Library Checker に該当する問題が無いので AtCoder から取った |
+| `convex_hull` | **済** | [static_convex_hull](https://judge.yosupo.jp/problem/static_convex_hull)（重なった点・一直線・空の入力を含む、手元の全 25 ケースが AC、最大 350 ms）。`area2` は `test/` の総当たりのみ |
 
 verify を通したら、この表の状態を「済」にしてリンクを残す。記録はここだけにまとめる
 （ヘッダのコメントには書かない）。
